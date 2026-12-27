@@ -1,10 +1,9 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.jabenoitv/resueltoya-mcp",
   "title": "Resuelto Ya — Chilean Payroll, Tax & Legal Calculations",
   "description": "38 deterministic Chilean calculation tools (payroll, severance, tax, UF/UTM auto-lookup).",
   "version": "1.0.0",
-  "status": "active",
   "websiteUrl": "https://resueltoya.cl/desarrolladores/",
   "repository": {
     "url": "https://github.com/jabenoitv/resueltoya-api-mcp",
