@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "resueltoya": {
+      "url": "https://resueltoya.cl/mcp",
+      "bearer_token_env_var": "RY_LLAVE"
+    }
+  }
+}

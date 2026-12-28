@@ -1,6 +1,6 @@
 # Resuelto Ya — Plugin Oficial, API REST v1 & Remote MCP Server (Chile)
 
-Plugin instalable (Antigravity, Claude Code y Cursor) y servidor MCP remoto + API REST v1 de **Resuelto Ya** (**JBV Ingeniería y Montajes SpA**): **38 motores deterministas de cálculo chileno** (`15` laborales, tributarios y legales + `23` comerciales, financieros, técnicos y de cálculo general), con búsqueda automática de **UF y UTM oficiales según la fecha del documento**.
+Plugin instalable (**Antigravity, Claude Code, Cursor y Codex**) y servidor MCP remoto + API REST v1 de **Resuelto Ya** (**JBV Ingeniería y Montajes SpA**): **38 motores deterministas de cálculo chileno** (`15` laborales, tributarios y legales + `23` comerciales, financieros, técnicos y de cálculo general), con búsqueda automática de **UF y UTM oficiales según la fecha del documento**.
 
 > **Alcance:** API y MCP de cálculo determinista puro. **No** emite DTE del SII y **no** se conecta a portales del SII, TGR, Previred ni bancos. Los resultados son estimaciones referenciales bajo la normativa chilena vigente y no reemplazan asesoría profesional ni lo que resuelva la Dirección del Trabajo o el SII.
 
@@ -88,9 +88,26 @@ Incluye `.cursor-plugin/plugin.json`, `cursor.mcp.json` (con `${env:RY_LLAVE}`) 
 
 ---
 
-### D. Cualquier cliente MCP remoto (Official MCP Registry / Streamable HTTP)
+### D. OpenAI Codex
 
-Publicado vía [`server.json`](./server.json) (`io.github.jabenoitv/resueltoya-mcp`):
+Incluye `.codex-plugin/plugin.json`, `codex.mcp.json` (`bearer_token_env_var: "RY_LLAVE"`) y `skills/resueltoya-calculos/`.
+
+- **Por CLI (`codex`):**
+  ```bash
+  codex mcp add resueltoya --url https://resueltoya.cl/mcp --bearer-token-env-var RY_LLAVE
+  ```
+- **O en `~/.codex/config.toml`:**
+  ```toml
+  [mcp_servers.resueltoya]
+  url = "https://resueltoya.cl/mcp"
+  bearer_token_env_var = "RY_LLAVE"
+  ```
+
+---
+
+### E. Cualquier cliente MCP remoto (Official MCP Registry / Streamable HTTP)
+
+Publicado vía [`server.json`](./server.json) (`io.github.jabenoitv/resueltoya-mcp`, con [`glama.json`](./glama.json) para verificación de propiedad en Glama):
 
 ```json
 {
@@ -137,8 +154,9 @@ curl -s -X POST https://resueltoya.cl/api/v1/sueldo-liquido/probar \
 ```
 
 Ejemplos incluidos (sin dependencias externas):
-- **Node 18+:** `node ejemplos/sueldo-liquido.mjs`
-- **Python 3.10+:** `uv run ejemplos/finiquito.py` (o `python3 ejemplos/finiquito.py`)
+- **Node 18+ (REST v1):** `node ejemplos/sueldo-liquido.mjs`
+- **Python 3.10+ (REST v1):** `uv run ejemplos/finiquito.py` (o `python3 ejemplos/finiquito.py`)
+- **Python 3.10+ (MCP remoto `2026-07-28`, gratis sin llave):** `uv run ejemplos/mcp_cliente.py --motor sueldo-liquido`
 
 ---
 

@@ -1,0 +1,46 @@
+{
+  "name": "resueltoya",
+  "version": "1.0.0",
+  "description": "38 motores deterministas de cálculo chileno vía MCP remoto y API REST v1 (15 laborales, tributarios y legales + 23 comerciales, financieros, técnicos y generales), con UF y UTM oficiales automáticas por fecha.",
+  "author": {
+    "name": "JBV Ingeniería y Montajes SpA (Resuelto Ya)",
+    "url": "https://resueltoya.cl/desarrolladores/"
+  },
+  "homepage": "https://resueltoya.cl/desarrolladores/",
+  "repository": "https://github.com/jabenoitv/resueltoya-api-mcp",
+  "license": "MIT",
+  "keywords": [
+    "chile",
+    "payroll",
+    "remuneraciones",
+    "finiquito",
+    "sueldo-liquido",
+    "impuestos",
+    "iva",
+    "uf",
+    "utm",
+    "mcp",
+    "resueltoya"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./codex.mcp.json",
+  "interface": {
+    "displayName": "Resuelto Ya (Chile)",
+    "shortDescription": "38 cálculos deterministas de Chile con UF/UTM automáticas",
+    "longDescription": "Conecta tu agente a los 38 motores deterministas de Resuelto Ya vía MCP remoto (https://resueltoya.cl/mcp): sueldo líquido con Ley 21.735, finiquito, gratificación, boleta de honorarios, Operación Renta F22, IVA, RUT, Ley REP, pensión de alimentos y cálculos comerciales/técnicos con UF y UTM oficiales automáticas por fecha.",
+    "developerName": "JBV Ingeniería y Montajes SpA",
+    "category": "Finance",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://resueltoya.cl/desarrolladores/",
+    "privacyPolicyURL": "https://resueltoya.cl/privacidad/",
+    "termsOfServiceURL": "https://resueltoya.cl/desarrolladores/terminos/",
+    "supportURL": "https://github.com/jabenoitv/resueltoya-api-mcp/issues",
+    "defaultPrompt": [
+      "Calcula el sueldo líquido y costo empleador de un bruto de $1.200.000 en AFP Habitat y Fonasa hoy.",
+      "Muéstrame la entrada de ejemplo para calcular un finiquito art. 161 en Chile.",
+      "Calcula la boleta de honorarios bruta para recibir $500.000 líquidos este año."
+    ]
+  }
+}

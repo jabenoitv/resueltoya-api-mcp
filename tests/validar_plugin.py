@@ -20,16 +20,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MCP_URL = "https://resueltoya.cl/mcp"
 API_INDEX_URL = "https://resueltoya.cl/api/v1/"
+OPENAPI_URL = "https://resueltoya.cl/api/v1/openapi.json"
+SERVER_CARD_URL = "https://resueltoya.cl/mcp/server-card"
+AI_CATALOG_URL = "https://resueltoya.cl/.well-known/ai-catalog.json"
 
 REQUIRED_JSON = [
     "plugin.json",
     "mcp_config.json",
     ".mcp.json",
     "cursor.mcp.json",
+    "codex.mcp.json",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     ".cursor-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
     "server.json",
+    "glama.json",
 ]
 
 FORBIDDEN_PATTERNS = [
@@ -79,18 +85,28 @@ def validar_local() -> list[str]:
     if "${env:RY_LLAVE}" not in cargados["cursor.mcp.json"]["mcpServers"]["resueltoya"]["headers"]["Authorization"]:
         errores.append("cursor.mcp.json: debe usar sintaxis Cursor ${env:RY_LLAVE}")
 
+    codex_srv = cargados["codex.mcp.json"].get("mcpServers", {}).get("resueltoya", {})
+    if codex_srv.get("url") != MCP_URL:
+        errores.append(f"codex.mcp.json: url esperada {MCP_URL}, encontrada {codex_srv.get('url')!r}")
+    if codex_srv.get("bearer_token_env_var") != "RY_LLAVE":
+        errores.append("codex.mcp.json: debe declarar bearer_token_env_var='RY_LLAVE'")
+
+    if "jabenoitv" not in (cargados["glama.json"].get("maintainers") or []):
+        errores.append("glama.json: debe incluir 'jabenoitv' en maintainers")
+
     # 2. Consistencia de versión entre manifiestos versionados
     versiones = {
         "server.json": cargados["server.json"].get("version"),
         ".claude-plugin/plugin.json": cargados[".claude-plugin/plugin.json"].get("version"),
         ".claude-plugin/marketplace.json": cargados[".claude-plugin/marketplace.json"]["plugins"][0].get("version"),
         ".cursor-plugin/plugin.json": cargados[".cursor-plugin/plugin.json"].get("version"),
+        ".codex-plugin/plugin.json": cargados[".codex-plugin/plugin.json"].get("version"),
     }
     if len(set(versiones.values())) != 1:
         errores.append(f"Versiones inconsistentes entre manifiestos: {versiones}")
 
     # 3. Rutas referenciadas por manifiestos existen
-    for manifest_rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"):
+    for manifest_rel in (".claude-plugin/plugin.json", ".cursor-plugin/plugin.json", ".codex-plugin/plugin.json"):
         m = cargados[manifest_rel]
         for key in ("skills", "mcpServers"):
             ref = m.get(key)
@@ -230,6 +246,55 @@ def validar_live() -> list[str]:
     sc = ej_data.get("result", {}).get("structuredContent", {})
     if not sc.get("ok") or sc.get("motor") != "finiquito":
         errores.append(f"ejemplo_entrada(finiquito) devolvió respuesta inesperada: {sc}")
+
+    # 4. Verificar descubrimiento público (OpenAPI 3.1, MCP Server Card, AI Catalog, server/discover)
+    req_oa = urllib.request.Request(OPENAPI_URL, headers={"User-Agent": ua, "Accept": "application/json"})
+    with urllib.request.urlopen(req_oa, timeout=15) as resp:
+        oa = json.loads(resp.read().decode("utf-8"))
+    if not str(oa.get("openapi", "")).startswith("3.1"):
+        errores.append(f"openapi.json versión inesperada: {oa.get('openapi')!r}")
+
+    req_sc = urllib.request.Request(SERVER_CARD_URL, headers={"User-Agent": ua, "Accept": "application/json"})
+    with urllib.request.urlopen(req_sc, timeout=15) as resp:
+        sc_card = json.loads(resp.read().decode("utf-8"))
+    if not any(r.get("url") == MCP_URL for r in sc_card.get("remotes", [])):
+        errores.append("mcp/server-card no expone el remote https://resueltoya.cl/mcp")
+
+    req_ai = urllib.request.Request(AI_CATALOG_URL, headers={"User-Agent": ua, "Accept": "application/json"})
+    with urllib.request.urlopen(req_ai, timeout=15) as resp:
+        ai_cat = json.loads(resp.read().decode("utf-8"))
+    if not any(e.get("url") == SERVER_CARD_URL for e in ai_cat.get("entries", [])):
+        errores.append(".well-known/ai-catalog.json no referencia https://resueltoya.cl/mcp/server-card")
+
+    disc_payload = json.dumps(
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "server/discover",
+            "params": {
+                "_meta": {
+                    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+                    "io.modelcontextprotocol/clientCapabilities": {},
+                }
+            },
+        }
+    ).encode("utf-8")
+    req_disc = urllib.request.Request(
+        MCP_URL,
+        data=disc_payload,
+        headers={
+            "User-Agent": ua,
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+            "MCP-Protocol-Version": "2026-07-28",
+            "Mcp-Method": "server/discover",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req_disc, timeout=15) as resp:
+        disc_data = json.loads(resp.read().decode("utf-8"))
+    if "2026-07-28" not in disc_data.get("result", {}).get("supportedVersions", []):
+        errores.append("server/discover no anunció soporte para 2026-07-28")
 
     return errores
 
