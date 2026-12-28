@@ -1,0 +1,28 @@
+name: Validate Plugin & MCP Manifests
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 11 * * 1"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate manifests, skill, catalog, and hygiene
+        run: python3 tests/validar_plugin.py
+
+      - name: Live check against resueltoya.cl (schedule / manual)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 tests/validar_plugin.py --live
