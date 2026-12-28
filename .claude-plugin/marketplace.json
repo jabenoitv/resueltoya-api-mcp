@@ -1,0 +1,34 @@
+{
+  "name": "resueltoya",
+  "owner": {
+    "name": "JBV Ingeniería y Montajes SpA (Resuelto Ya)"
+  },
+  "metadata": {
+    "description": "Plugin oficial de Resuelto Ya para cálculos deterministas de Chile vía MCP remoto y API REST v1."
+  },
+  "plugins": [
+    {
+      "name": "resueltoya",
+      "source": "./",
+      "version": "1.0.0",
+      "description": "38 motores deterministas de cálculo chileno (laboral, tributario, legal, comercial y técnico) con UF y UTM oficiales automáticas por fecha.",
+      "author": {
+        "name": "JBV Ingeniería y Montajes SpA (Resuelto Ya)",
+        "url": "https://resueltoya.cl/desarrolladores/"
+      },
+      "homepage": "https://resueltoya.cl/desarrolladores/",
+      "repository": "https://github.com/jabenoitv/resueltoya-api-mcp",
+      "license": "MIT",
+      "category": "finance",
+      "tags": [
+        "chile",
+        "payroll",
+        "tax",
+        "uf",
+        "utm",
+        "mcp",
+        "resueltoya"
+      ]
+    }
+  ]
+}

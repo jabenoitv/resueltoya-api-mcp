@@ -1,0 +1,32 @@
+{
+  "name": "resueltoya",
+  "displayName": "Resuelto Ya — Cálculos Chile",
+  "version": "1.0.0",
+  "description": "38 motores deterministas de cálculo chileno vía MCP remoto y API REST v1 (15 laborales, tributarios y legales + 23 comerciales, financieros, técnicos y generales), con UF y UTM oficiales automáticas por fecha.",
+  "author": {
+    "name": "JBV Ingeniería y Montajes SpA (Resuelto Ya)",
+    "url": "https://resueltoya.cl/desarrolladores/"
+  },
+  "homepage": "https://resueltoya.cl/desarrolladores/",
+  "documentationUrl": "https://resueltoya.cl/desarrolladores/",
+  "supportUrl": "https://github.com/jabenoitv/resueltoya-api-mcp/issues",
+  "privacyPolicyUrl": "https://resueltoya.cl/privacidad/",
+  "termsOfServiceUrl": "https://resueltoya.cl/desarrolladores/terminos/",
+  "repository": "https://github.com/jabenoitv/resueltoya-api-mcp",
+  "license": "MIT",
+  "keywords": [
+    "chile",
+    "payroll",
+    "remuneraciones",
+    "finiquito",
+    "sueldo-liquido",
+    "impuestos",
+    "iva",
+    "uf",
+    "utm",
+    "mcp",
+    "resueltoya"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "resueltoya": {
+      "url": "https://resueltoya.cl/mcp",
+      "headers": {
+        "Authorization": "Bearer ${RY_LLAVE}"
+      }
+    }
+  }
+}

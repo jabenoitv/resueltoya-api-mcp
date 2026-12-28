@@ -1,0 +1,10 @@
+# Reglas Operativas — Plugin Resuelto Ya (`https://resueltoya.cl/mcp`)
+
+Estas reglas aplican cuando el plugin `resueltoya` está activo:
+
+- **UF y UTM siempre automáticas por fecha:** nunca pidas al usuario el valor de la UF ni la UTM. Envía el campo `fecha` (`AAAA-MM-DD`, por defecto hoy en Chile) y deja que el servidor resuelva el indicador oficial del Banco Central / SII. Si responde `503` (fuente oficial sin respuesta), informa el error sin inventar un valor.
+- **Consulta gratuita antes de gastar crédito:** ante cualquier duda sobre campos requeridos o valores válidos de un motor, invoca primero `ejemplo_entrada` (gratis, `0` créditos) antes de llamar a `calcular_<motor>`.
+- **Cobro transparente:** `tools/list` y `ejemplo_entrada` son gratis; `calcular_<motor>` descuenta `1` crédito solo cuando responde `200 OK`. Los errores (`400`, `401`, `402`, `429`, `503`) no descuentan créditos.
+- **Sin llave (`401`) o sin saldo (`402`):** orienta al usuario a configurar su variable `RY_LLAVE=ry_...` (bolsas prepagas en CLP sin suscripción en `https://resueltoya.cl/desarrolladores/#llave`, o llave piloto de 50 créditos vía `hola@resueltoya.cl`). Para pruebas rápidas sin llave, ofrece `POST https://resueltoya.cl/api/v1/<motor>/probar` (hasta 5 pruebas válidas/día por IP).
+- **Alcance y privacidad:** Resuelto Ya realiza cálculo determinista puro con procesamiento efímero (no almacena payloads ni resultados; solo conteo de uso y huella SHA-256 de la llave). No emite DTE del SII ni conecta a portales del SII, TGR, Previred ni bancos. Los resultados son estimaciones referenciales bajo normativa chilena vigente (`Ley 19.628` vigente hoy; `Ley 21.719` entra en vigencia el `15-10-2027`) y no reemplazan a un profesional ni lo que resuelva la Dirección del Trabajo o el SII.
+- **Seguridad de credenciales:** nunca pidas al usuario pegar una llave `ry_...` dentro del código fuente ni en repositorios git; usa siempre la variable de entorno `RY_LLAVE` o la configuración local del cliente MCP.

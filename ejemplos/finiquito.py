@@ -37,7 +37,10 @@ ENTRADA = {
     "fecha": "2026-12-07",
 }
 
-headers = {"Content-Type": "application/json"}
+headers = {
+    "Content-Type": "application/json",
+    "User-Agent": "resueltoya-api-ejemplo/1.0",
+}
 if LLAVE:
     headers["Authorization"] = f"Bearer {LLAVE}"
 
